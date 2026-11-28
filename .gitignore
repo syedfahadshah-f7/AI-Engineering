@@ -1,2 +1,7 @@
 # Never push Claude Code project files
 .claude/
+.venv/
+__MACOSX/
+JEV-DEMO/.venv/
+JEV-GAME/JEV-GAME/.ven/
+JEV-JINJA/__pycache__

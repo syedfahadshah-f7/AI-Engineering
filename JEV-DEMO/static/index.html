@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JEV vs OpenAI Benchmark Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Local benchmark demo</p>
+          <h1>JEV vs OpenAI, measured in the browser.</h1>
+          <p class="lede">
+            Enter one state, run multiple trials through OpenRouter, and compare latency,
+            token usage, and reported cost side by side.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-stat">
+            <span>Models</span>
+            <strong>typesafe/jev-1.13</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Opponent</span>
+            <strong>openai/gpt-6-luna-pro</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Metric</span>
+            <strong>Latency + cost</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls card">
+        <form id="compare-form">
+          <label>
+            State (shared input for all questions)
+            <textarea id="prompt" rows="5">Customer tier: enterprise
+Ticket: My checkout page shows a blank screen after I click Pay. I have tried two browsers.</textarea>
+          </label>
+          <section class="questions-toolbar">
+            <h3>Questions</h3>
+            <button type="button" id="addQuestionButton" class="secondary">Add question</button>
+          </section>
+          <div id="questionList" class="question-list"></div>
+          <div class="grid">
+            <label>
+              Runs
+              <input id="runs" type="number" min="1" max="5" value="3" />
+            </label>
+            <label>
+              Max completion tokens
+              <input id="maxCompletionTokens" type="number" min="1" max="2048" value="128" />
+            </label>
+          </div>
+          <div class="grid">
+            <label>
+              JEV model
+              <input id="jevModel" type="text" value="typesafe/jev-1.13" />
+            </label>
+            <label>
+              OpenAI model
+              <input id="openaiModel" type="text" value="openai/gpt-6-luna-pro" />
+            </label>
+          </div>
+          <button type="submit" id="runButton">Run comparison</button>
+        </form>
+      </section>
+
+      <section class="summary-grid" id="summary-grid">
+        <article class="card summary">
+          <span>Winner by speed</span>
+          <strong id="speed-winner">Not run yet</strong>
+          <p id="speed-text">Run a benchmark to see which model responds faster on average.</p>
+        </article>
+        <article class="card summary">
+          <span>Cost delta</span>
+          <strong id="cost-delta">-</strong>
+          <p id="cost-text">API-reported usage cost will appear here after the first run.</p>
+        </article>
+        <article class="card summary">
+          <span>Average output speed</span>
+          <strong id="throughput">-</strong>
+          <p>Tokens per second estimated from response latency and total tokens.</p>
+        </article>
+      </section>
+
+      <section id="status" class="status"></section>
+
+      <section class="results">
+        <article class="card model-card" id="jev-card">
+          <div class="model-head">
+            <div>
+              <span class="tag">JEV</span>
+              <h2>typesafe/jev-1.13</h2>
+            </div>
+            <strong id="jev-avg-latency">-</strong>
+          </div>
+          <div class="bars"><div id="jev-bar" class="bar jev"></div></div>
+          <dl class="metrics">
+            <div><dt>Avg cost</dt><dd id="jev-cost">-</dd></div>
+            <div><dt>Avg tokens</dt><dd id="jev-tokens">-</dd></div>
+            <div><dt>Success</dt><dd id="jev-success">-</dd></div>
+          </dl>
+          <pre id="jev-text" class="output">Waiting for a run...</pre>
+        </article>
+
+        <article class="card model-card" id="openai-card">
+          <div class="model-head">
+            <div>
+              <span class="tag alt">OpenAI</span>
+              <h2>openai/gpt-6-luna-pro</h2>
+            </div>
+            <strong id="openai-avg-latency">-</strong>
+          </div>
+          <div class="bars"><div id="openai-bar" class="bar openai"></div></div>
+          <dl class="metrics">
+            <div><dt>Avg cost</dt><dd id="openai-cost">-</dd></div>
+            <div><dt>Avg tokens</dt><dd id="openai-tokens">-</dd></div>
+            <div><dt>Success</dt><dd id="openai-success">-</dd></div>
+          </dl>
+          <pre id="openai-text" class="output">Waiting for a run...</pre>
+        </article>
+      </section>
+
+      <section class="card history">
+        <div class="history-head">
+          <h2>Trial history</h2>
+          <p>Each run appends the latest benchmark so you can show the spread over repeated tests.</p>
+        </div>
+        <div id="history" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
