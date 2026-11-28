@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+chroma_db/
+.env
+CODE_EXPLAINED.md
+DEMO_SCRIPT.md
+uv.lock
