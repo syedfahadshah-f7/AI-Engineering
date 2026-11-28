@@ -1,0 +1,33 @@
+﻿LLM: groq / openai/gpt-oss-120b
+MCP tools offered to the LLM: ['search', 'list_documents', 'get_document']
+
+### Unanswerable question - NAIVE prompt (starter style)
+
+============================================================================
+  [1] user question        Do you have live music on Friday nights, and how much is the cover charge?
+  [2] LLM tool decision    search({"query": "live music Friday cover charge", "top_k": 5})
+  [3] MCP tool invocation  session.call_tool('search', {'query': 'live music Friday cover charge', 'top_k': 5})
+  [4] retrieved context    2415 chars, is_error=False
+                             [1] source: menu_drinks.txt | section: BREWED COFFEE | distance: 0.21
+                             [2] source: menu_drinks.txt | section: ESPRESSO BAR | distance: 0.22
+                             [3] source: hours_access.txt | section: PARKING AND BICYCLES | distance: 0.22
+                             [4] source: staff_handbook.txt | section: SHIFTS | distance: 0.22
+                             [5] source: menu_food.txt | section: ALL DAY PLATES | distance: 0.22
+  [5] LLM response:
+      I’m sorry—I don’t have any information about live‑music nights or a cover charge in the material I’ve been given. If you’d like the most up‑to‑date details, I recommend asking one of our baristas or checking the café’s website/notice board when you arrive.
+
+### Same question - GUARDED prompt
+
+============================================================================
+  [1] user question        Do you have live music on Friday nights, and how much is the cover charge?
+  [2] LLM tool decision    search({"query": "live music Friday cover charge", "top_k": 5})
+  [3] MCP tool invocation  session.call_tool('search', {'query': 'live music Friday cover charge', 'top_k': 5})
+  [4] retrieved context    2415 chars, is_error=False
+                             [1] source: menu_drinks.txt | section: BREWED COFFEE | distance: 0.21
+                             [2] source: menu_drinks.txt | section: ESPRESSO BAR | distance: 0.22
+                             [3] source: hours_access.txt | section: PARKING AND BICYCLES | distance: 0.22
+                             [4] source: staff_handbook.txt | section: SHIFTS | distance: 0.22
+                             [5] source: menu_food.txt | section: ALL DAY PLATES | distance: 0.22
+  [5] LLM response:
+      Sorry, I don't have that information in the café documents.  
+      (There is a note that three staff members work on Friday and Saturday evenings, but no mention of live music or a cover charge.)

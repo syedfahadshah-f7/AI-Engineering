@@ -1,0 +1,61 @@
+﻿============================================================================
+QUESTION: (scripted) Can I bring my pet?
+LLM: scripted / fake LLM that makes every mistake on purpose   max_steps=8
+============================================================================
+
+--- iteration 1  [PREMATURE_STOP] ----------------------------------------
+  ACTION      : tried to give a final answer
+  APP CHECK   : You have not read any document content yet. Use search or get_document for each part of the question before answering.
+
+--- iteration 2  [UNKNOWN_TOOL] ----------------------------------------
+  THOUGHT     : I'll book a table.
+  ACTION      : book_table
+  ARGS        : {"people": 2}
+  OBSERVATION : ERROR: there is no tool called 'book_table'. Available tools: ['search', 'list_documents', 'get_document']
+
+--- iteration 3  [BAD_ARGS] ----------------------------------------
+  THOUGHT     : Search, but with broken JSON.
+  ACTION      : search
+  ARGS        : {"_raw": "{\"query\": \"pets\", "}
+  OBSERVATION : ERROR: arguments were not valid JSON (Expecting property name enclosed in double quotes). Send a JSON object.
+
+--- iteration 4  [BAD_ARGS] ----------------------------------------
+  THOUGHT     : Search with wrong argument types.
+  ACTION      : search
+  ARGS        : {"top_k": "three"}
+  OBSERVATION : ERROR: malformed arguments for search: missing required argument(s): ['query']
+
+--- iteration 5  [TOOL_ERROR] ----------------------------------------
+  THOUGHT     : Read a file that does not exist.
+  ACTION      : get_document
+  ARGS        : {"name": "menu.txt"}
+  OBSERVATION : TOOL ERROR: Error executing tool get_document: There is no document named 'menu.txt'. Call list_documents first.
+
+--- iteration 6 ----------------------------------------
+  THOUGHT     : Search for the pet policy.
+  ACTION      : search
+  ARGS        : {"query": "pets", "top_k": 1}
+  OBSERVATION : [1] source: faq.txt | section: ANIMALS | distance: 0.17
+                The Wandering Kettle - Questions We Get Asked > ANIMALS
+                Dogs are welcome on the small terrace at the top of the stairs, but not
+                inside the room itself. There is a water bowl by the terrace door. Assistance
+                animals are welcome anywhere.
+
+--- iteration 7  [REPEATED] ----------------------------------------
+  THOUGHT     : Search again, identically.
+  ACTION      : search
+  ARGS        : {"query": "pets", "top_k": 1}
+  OBSERVATION : NOTE: you already made exactly this call; its result is above. Use it, try a different query, or answer.
+
+--- iteration 8  [FINAL ANSWER] ----------------------------------------
+  ACTION      : final_answer  -> the loop stops
+
+============================================================================
+FINAL ANSWER  (stopped by: final_answer, 8 iterations, 1.4s)
+============================================================================
+Confirmed by the café documents:
+- Dogs are welcome on the terrace (source: faq.txt > ANIMALS)
+Not covered by the documents:
+- Cats are not mentioned; please ask the café.
+
+(trace saved to traces/react_faults.json)
